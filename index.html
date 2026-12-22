@@ -1,162 +1,134 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mark="classic">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#eee6dc">
-  <meta name="description" content="TheConcier.ge — boutique travel services. Bespoke journeys, flights, exceptional hotels, private aviation and personal concierge service worldwide.">
-  <title>TheConcier.ge — Boutique Travel Services</title>
+  <meta name="theme-color" content="#f7f7f1">
+  <meta name="description" content="TheConcierge plans tailor-made journeys, from flights and hotels to private jets, local experiences and personal concierge services.">
+  <meta name="format-detection" content="telephone=no">
+  <title>TheConcierge — Boutique Travel Services</title>
   <link rel="canonical" href="https://theconcier.ge/">
-  <link rel="icon" href="assets/logo.png" type="image/png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TheConcier.ge — Boutique Travel Services">
-  <meta property="og:description" content="Bespoke journeys, flights, exceptional hotels, private aviation and personal concierge service worldwide.">
-  <meta property="og:image" content="https://theconcier.ge/assets/hero.jpg">
+  <meta property="og:title" content="TheConcierge — Boutique Travel Services">
+  <meta property="og:description" content="Tailor-made journeys, flights, hotels, private aviation, local experiences and personal concierge services worldwide.">
   <meta property="og:url" content="https://theconcier.ge/">
+  <meta property="og:image" content="https://theconcier.ge/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/jet.svg">
+  <link rel="preload" href="./assets/type/serif.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/type/italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/departures.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const locales = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
+      const language = value => ['en','ru'].includes(value) ? value : null;
+      let saved;
+      try { saved = localStorage.getItem('theconcierLang') } catch {}
+      root.lang = language(params.get('lang')) || language(saved) ||
+        (locales.some(code => /^ru(-|$)/i.test(code)) ? 'ru' : 'en');
+
+      // Moscow time, 20 December to 8 January inclusive. An explicit URL takes precedence.
+      const moscow = new Date(Date.now() + 3 * 3600000);
+      const mmdd = (moscow.getUTCMonth() + 1) * 100 + moscow.getUTCDate();
+      const logo = params.get('logo');
+      const winter = logo === 'holiday' || (logo !== 'classic' && (mmdd >= 1220 || mmdd <= 108));
+      root.dataset.mark = winter ? 'holiday' : 'classic';
+    })();
+  </script>
+  <link rel="preload" href="./site.js" as="script">
 </head>
 <body>
-  <main class="hero">
-    <div class="photo" aria-hidden="true"></div>
-    <div class="wash" aria-hidden="true"></div>
+  <main class="page">
+    <div class="scene" aria-hidden="true">
+      <img class="view" src="./assets/departures.webp" alt="" width="1536" height="1024" fetchpriority="high">
+    </div>
 
-    <section class="page">
-      <div class="lang-switch" aria-label="Language">
-        <button type="button" data-lang="en">EN</button>
-        <span>/</span>
-        <button type="button" data-lang="ru">RU</button>
+    <header class="masthead">
+      <div class="signature" role="img" aria-label="TheConcierge">
+        <script>
+          {
+            const img = document.createElement('img');
+            img.alt = '';
+            img.width = 2172;
+            img.height = 724;
+            img.fetchPriority = 'high';
+            img.src = document.documentElement.dataset.mark === 'holiday' ?
+              './assets/wordmark-winter.png' : './assets/wordmark.png';
+            document.currentScript.parentElement.append(img);
+          }
+        </script>
+        <noscript><img src="./assets/wordmark.png" width="2172" height="724" alt=""></noscript>
       </div>
+      <nav class="languages" aria-label="Language">
+        <button type="button" lang="ru" data-language="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        <span aria-hidden="true"></span>
+        <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="true">EN</button>
+      </nav>
+      <noscript><style>.languages{display:none}.service{cursor:default}</style></noscript>
+    </header>
 
-      <img src="assets/logo.png" class="logo" alt="TheConcier.ge — Boutique Travel Services">
+    <section class="story" aria-labelledby="headline">
+      <h1 id="headline"><span>Travel,</span> <em>thoughtfully arranged.</em></h1>
+      <div class="description">
+        <p id="detail" aria-live="polite" aria-atomic="true">We plan your itinerary, book your flights and hotels, and stay in touch until you’re home.</p>
+      </div>
+      <div class="services" role="group" aria-label="Services">
+        <button class="service" type="button" data-service="flights" aria-pressed="false" aria-controls="detail">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M34.8 5.2c-1.6-1.6-4.1-.1-5.8 1.6l-7.9 8-14.4-2.7-2.9 2.8 12.1 5.6-6.2 7.7-5-.2-1.9 1.9 6.3 2.3 2.3 6.1 1.9-1.9-.3-5.2 7.6-6.3 5.7 12.2 2.8-2.9-2.7-14.5 7.4-8c1.9-2.1 2.5-5 1-6.5Z" transform="translate(1.7 -.35) scale(.94)"/>
+          </svg>
+          <span>Flights</span>
+        </button>
+        <button class="service" type="button" data-service="hotels" aria-pressed="false" aria-controls="detail">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M3 35h34M8 35V10h24v25M6.5 10h27M11 10l3-5h12l3 5M13 15v2.5M20 15v2.5M27 15v2.5M13 22v2.5M20 22v2.5M27 22v2.5M16.5 35v-4a3.5 3.5 0 0 1 7 0v4M3.5 35V21H8m24 0h4.5v14"/>
+          </svg>
+          <span>Hotels</span>
+        </button>
+        <button class="service" type="button" data-service="experiences" aria-pressed="false" aria-controls="detail">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="27.5" cy="10" r="4.3"/>
+            <path d="M2 32.5 15.6 9.8l13.6 22.7M22 20.5l4.3-5L38 32.5H2M10.1 18.9l4.6 1.7 2.4-3 4.2 1.7"/>
+          </svg>
+          <span>Experiences</span>
+        </button>
+        <button class="service" type="button" data-service="jets" aria-pressed="false" aria-controls="detail">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <g transform="rotate(-13 20 20)">
+              <path d="m2 9.8 6.1.3 6.8 8.3 14.8.1c3 0 5.2 1.8 8.2 4.1-1.2 1-4.8 1.5-9 1.5H9.4L3 20.4h4.4L4.9 12l-3.1-.9Z"/>
+              <path d="M24.2 21.3 9.1 30h-5l11.6-8.7h8.5Z" fill="var(--plane-fill, none)"/>
+              <path d="M11 15.4h5M30.2 21H34"/>
+            </g>
+          </svg>
+          <span>Private jets</span>
+        </button>
+        <button class="service" type="button" data-service="concierge" aria-pressed="false" aria-controls="detail">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M3 28.5h34M5 32h30M6 28.5v-2a14 14 0 0 1 28 0v2M20 12.5V8M17 8h6M10 24c.5-3 2.3-5.3 5.1-6.7"/>
+          </svg>
+          <span>Concierge</span>
+        </button>
+      </div>
+    </section>
 
-      <section class="copy">
-        <h1 data-i18n="headline">Travel, thoughtfully arranged.</h1>
-        <p class="intro" data-i18n="intro">Bespoke journeys, flights, exceptional stays, private aviation and personal concierge service — arranged quietly, precisely and around you.</p>
-      </section>
-
-      <section class="services" aria-label="Services">
-        <div class="service">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2.5 1.5V22l4-1 4 1v-1.5L13 19v-5.5l8 2.5z"/>
-          </svg>
-          <span data-i18n="flights">Flights</span>
-        </div>
-        <div class="service">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M5 9v14M27 9v14M5 17h22M8 12h8a3 3 0 0 1 3 3v2H8Zm11 0h5a3 3 0 0 1 3 3v2h-8Z"/>
-          </svg>
-          <span data-i18n="hotels">Hotels</span>
-        </div>
-        <div class="service">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M5 20h22M7 20a9 9 0 0 1 18 0M16 11V8M14 8h4"/>
-          </svg>
-          <span data-i18n="experiences">Experiences</span>
-        </div>
-        <div class="service">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M3 21c6 .3 10.5-1.2 14-4.6L28 6l-2.5 9 4.5 3-2 1.3-6.3-1.7-5.2 4.4H9l2.3-3.6C7.7 22.2 5.2 22 3 21Z"/>
-          </svg>
-          <span data-i18n="aviation">Private aviation</span>
-        </div>
-        <div class="service">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M5 23h22l-3.5 6h-15L5 23Z M16 23V5 M16 6l7 10h-7"/>
-          </svg>
-          <span data-i18n="yachts">Yachts</span>
-        </div>
-        <div class="service">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M5 20h22M7 20a9 9 0 0 1 18 0M16 11V8M14 8h4M10 24h12"/>
-          </svg>
-          <span data-i18n="concierge">Concierge</span>
-        </div>
-      </section>
-
-      <footer class="contacts">
-        <a href="mailto:info@theconcier.ge" aria-label="Email info@theconcier.ge">
-          <svg viewBox="0 0 28 28" aria-hidden="true">
-            <rect x="3" y="6" width="22" height="16" rx="1.5"></rect>
-            <path d="m4 8 10 8 10-8"></path>
-          </svg>
+    <footer class="foot">
+      <div class="contacts">
+        <a href="mailto:info@theconcier.ge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="1.7"/><path d="m3 6 9 7 9-7"/></svg>
           <span>info@theconcier.ge</span>
         </a>
-        <i aria-hidden="true"></i>
-        <a href="tel:+79219432333" aria-label="Call +7 921 943 23 33">
-          <svg viewBox="0 0 28 28" aria-hidden="true">
-            <path d="M8 4 5.5 6.5c-.8.8.1 4.8 4.8 9.5s8.7 5.6 9.5 4.8l2.5-2.5-4.3-3.1-2.1 2.1c-2.1-1.1-4.9-3.9-6-6l2.1-2.1Z"></path>
-          </svg>
+        <span class="divider" aria-hidden="true"></span>
+        <a href="tel:+79219432333">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.1a1.8 1.8 0 0 0-2.8-.3L3.1 5.1c-1.8 1.9.9 7.6 5.2 11.6s9 6 10.7 4.3l2.2-2.3a1.8 1.8 0 0 0-.3-2.8l-3.6-2a1.8 1.8 0 0 0-2.2.3l-1.6 1.5a15.9 15.9 0 0 1-5.4-5.4L9.6 9c.7-.7.8-1.6.4-2.4Z"/></svg>
           <span>+7 921 943 23 33</span>
         </a>
-      </footer>
-
-      <p class="legal">ИП Иванов Никита Михайлович · ИНН 780717021893 · ОГРНИП 326784700012141<br>Адрес: 198332, г. Санкт-Петербург · Реестровый номер турагента: 0053121</p>
-    </section>
+      </div>
+      <p class="legal" lang="ru"><span>ИП Иванов Никита Михайлович</span> · <span>ИНН 780717021893</span> · <span>ОГРНИП 326784700012141</span><br class="legal-br"><span>Адрес: 198332, г. Санкт-Петербург</span> · <span>Реестровый номер турагента: 0053121</span></p>
+    </footer>
   </main>
-
-  <script>
-    const translations = {
-      en: {
-        headline: "Travel, thoughtfully arranged.",
-        intro: "Bespoke journeys, flights, exceptional stays, private aviation and personal concierge service — arranged quietly, precisely and around you.",
-        flights: "Flights",
-        hotels: "Stays",
-        experiences: "Experiences",
-        aviation: "Private aviation",
-        yachts: "Yachts",
-        concierge: "Concierge",
-        title: "TheConcier.ge — Boutique Travel Services",
-        description: "TheConcier.ge — boutique travel services. Bespoke journeys, flights, exceptional stays, private aviation and personal concierge service worldwide."
-      },
-      ru: {
-        headline: "Путешествия в деталях.",
-        intro: "Индивидуальные путешествия, перелёты, лучшие варианты проживания, частная авиация и персональный консьерж-сервис — спокойно, точно и с вниманием к вашим привычкам.",
-        flights: "Перелёты",
-        hotels: "Проживание",
-        experiences: "Впечатления",
-        aviation: "Частная авиация",
-        yachts: "Яхты",
-        concierge: "Консьерж",
-        title: "TheConcier.ge — Boutique Travel Services",
-        description: "TheConcier.ge — индивидуальные путешествия, перелёты, лучшие варианты проживания, частная авиация и персональный консьерж-сервис."
-      }
-    };
-
-    function browserPreference() {
-      const langs = navigator.languages && navigator.languages.length
-        ? navigator.languages
-        : [navigator.language || "en"];
-      return langs.some(l => String(l).toLowerCase().startsWith("ru")) ? "ru" : "en";
-    }
-
-    function applyLanguage(lang, remember = true) {
-      const t = translations[lang] || translations.en;
-      document.documentElement.lang = lang;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        el.textContent = t[el.dataset.i18n];
-      });
-      document.title = t.title;
-      document.querySelector('meta[name="description"]').setAttribute("content", t.description);
-
-      document.querySelectorAll("[data-lang]").forEach(btn => {
-        const active = btn.dataset.lang === lang;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-
-      if (remember) localStorage.setItem("theconcierLang", lang);
-    }
-
-    const saved = localStorage.getItem("theconcierLang");
-    applyLanguage(saved || browserPreference(), false);
-
-    document.querySelectorAll("[data-lang]").forEach(btn => {
-      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang, true));
-    });
-  </script>
+  <script src="./site.js"></script>
 </body>
 </html>
