@@ -120,6 +120,7 @@ html[lang='en'] h1 em {
   min-height:4.95em;
   text-wrap: pretty;
 }
+#detail .plan, #detail .promise { display:block; text-wrap:balance }
 .services {
   display:flex;
   align-items:flex-start; justify-content:space-between;
